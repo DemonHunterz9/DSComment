@@ -1,0 +1,25 @@
+// Define the CalculatorApp module — a namespace that groups all related
+// CORBA interfaces and exceptions for the Calculator application
+module CalculatorApp {
+
+    // Custom exception raised when a division by zero is attempted
+    exception DivisionByZero {};
+
+    // Remote interface defining the arithmetic operations
+    // available to CORBA clients over the network
+    interface Calculator {
+
+        // Returns the sum of two floating-point numbers
+        float add(in float a, in float b);
+
+        // Returns the difference of two floating-point numbers (a - b)
+        float subtract(in float a, in float b);
+
+        // Returns the product of two floating-point numbers
+        float multiply(in float a, in float b);
+
+        // Returns the quotient of a divided by b
+        // Raises DivisionByZero exception if b is zero
+        float divide(in float a, in float b) raises(DivisionByZero);
+    };
+};
